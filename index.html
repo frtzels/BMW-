@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Velocity Motors | Premium Car Dealership</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<script>
+let isLogin = true;
+
+function toggleForm() {
+    isLogin = !isLogin;
+    document.getElementById("formTitle").innerText = isLogin ? "Login" : "Sign Up";
+    document.querySelector(".auth-box button").innerText = isLogin ? "Login" : "Sign Up";
+    document.getElementById("toggleText").innerHTML = isLogin
+        ? `Don't have an account? <span onclick="toggleForm()">Sign Up</span>`
+        : `Already have an account? <span onclick="toggleForm()">Login</span>`;
+}
+
+function login() {
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+
+    if (!username || !password) {
+        alert("Please fill in all fields");
+        return;
+    }
+
+    if (isLogin) {
+        const storedUser = localStorage.getItem("user");
+        const storedPass = localStorage.getItem("pass");
+
+        if (username === storedUser && password === storedPass) {
+            document.getElementById("authContainer").style.display = "none";
+            localStorage.setItem("loggedIn", "true");
+        } else {
+            alert("Invalid credentials");
+        }
+    } else {
+        localStorage.setItem("user", username);
+        localStorage.setItem("pass", password);
+        alert("Account created successfully! Please login.");
+        toggleForm();
+    }
+window.onload = function () {
+    if (localStorage.getItem("loggedIn") === "true") {
+        document.getElementById("authContainer").style.display = "none";
+        document.querySelector(".logout-btn").style.display = "block";
+    } else {
+        document.querySelector(".logout-btn").style.display = "none";
+    }
+}
+
+}
+function logout() {
+    localStorage.removeItem("loggedIn");
+    document.getElementById("authContainer").style.display = "flex";
+}
+</script>
+
+<body>
+    <!-- AUTH SECTION -->
+<div class="auth-container" id="authContainer">
+    <div class="auth-box">
+        <h2 id="formTitle">Login</h2>
+
+        <input type="text" id="username" placeholder="Username" required>
+        <input type="password" id="password" placeholder="Password" required>
+
+        <button onclick="login()">Login</button>
+        <p id="toggleText">
+            Don't have an account?
+            <span onclick="toggleForm()">Sign Up</span>
+        </p>
+    </div>
+</div>
+
+<header>
+    <div class="logo">Velocity Motors</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#inventory">Inventory</a>
+        <a href="#why">Why Us</a>
+        <a href="#contact">Contact</a>
+    </nav>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1> BMW CARS</h1>
+        <p>Premium cars. Trusted service. Real value.</p>
+        <a href="#inventory" class="btn">View Inventory</a>
+    </div>
+</section>
+
+<!-- INVENTORY -->
+<section class="inventory" id="inventory">
+    <h2>BMW Inventory</h2>
+
+    <div class="cars">
+
+        <div class="car">
+            <img src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738">
+            <h3>BMW M4 Competition (2023)</h3>
+            <ul>
+                <li>Engine: 3.0L Twin-Turbo I6</li>
+                <li>Power: 503 HP</li>
+                <li>0–60 mph: 3.8s</li>
+                <li>Drivetrain: RWD</li>
+            </ul>
+            <span>$78,500</span>
+        </div>
+
+        <div class="car">
+            <img src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2">
+            <h3>BMW M5 (2022)</h3>
+            <ul>
+                <li>Engine: 4.4L Twin-Turbo V8</li>
+                <li>Power: 617 HP</li>
+                <li>0–60 mph: 3.1s</li>
+                <li>Drivetrain: AWD</li>
+            </ul>
+            <span>$103,000</span>
+        </div>
+
+        <div class="car">
+            <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8">
+            <h3>BMW M3 (2023)</h3>
+            <ul>
+                <li>Engine: 3.0L Twin-Turbo I6</li>
+                <li>Power: 473 HP</li>
+                <li>0–60 mph: 4.1s</li>
+                <li>Drivetrain: RWD</li>
+            </ul>
+            <span>$71,800</span>
+        </div>
+
+        <div class="car">
+            <img src="https://tse2.mm.bing.net/th/id/OIP.Xv1SyZT882_vzKuhd7OWAgHaE8?rs=1&pid=ImgDetMain&o=7&rm=3">
+            <h3>BMW 7 Series (2022)</h3>
+            <ul>
+                <li>Engine: 3.0L Turbo I6</li>
+                <li>Power: 335 HP</li>
+                <li>0–60 mph: 5.0s</li>
+                <li>Luxury Sedan</li>
+            </ul>
+            <span>$86,000</span>
+        </div>
+
+        <div class="car">
+            <img src= "https://vehicle-images.dealerinspire.com/e86b-18003747/5UXCR4C0XP9R27470/b4d0828c4198a9a6c5d3c1a4ca0460c4.jpg">
+            <h3>BMW X5 M (2023)</h3>
+            <ul>
+                <li>Engine: 4.4L Twin-Turbo V8</li>
+                <li>Power: 617 HP</li>
+                <li>0–60 mph: 3.7s</li>
+                <li>Performance SUV</li>
+            </ul>
+            <span>$110,000</span>
+        </div>
+
+        <div class="car">
+            <img src="https://images.unsplash.com/photo-1590362891991-f776e747a588">
+            <h3>BMW X6 (2022)</h3>
+            <ul>
+                <li>Engine: 3.0L Turbo I6</li>
+                <li>Power: 335 HP</li>
+                <li>0–60 mph: 5.3s</li>
+                <li>AWD</li>
+            </ul>
+            <span>$67,500</span>
+        </div>
+
+        <div class="car">
+            <img src="https://images.unsplash.com/photo-1553440569-bcc63803a83d">
+            <h3>BMW 330i (2023)</h3>
+            <ul>
+                <li>Engine: 2.0L Turbo I4</li>
+                <li>Power: 255 HP</li>
+                <li>0–60 mph: 5.6s</li>
+                <li>Sport Sedan</li>
+            </ul>
+            <span>$43,000</span>
+        </div>
+
+        <div class="car">
+            <img src="https://daxstreet.com/wp-content/uploads/2023/12/2024-BMW-Z4.jpg">
+            <h3>BMW Z4 (2022)</h3>
+            <ul>
+                <li>Engine: 3.0L Turbo I6</li>
+                <li>Power: 382 HP</li>
+                <li>0–60 mph: 3.9s</li>
+                <li>Convertible</li>
+            </ul>
+            <span>$64,200</span>
+        </div>
+
+        <div class="car">
+            <img src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2">
+            <h3>BMW i4 M50 (2023)</h3>
+            <ul>
+                <li>Power: 536 HP (Electric)</li>
+                <li>0–60 mph: 3.7s</li>
+                <li>Range: 270 miles</li>
+                <li>AWD</li>
+            </ul>
+            <span>$68,700</span>
+        </div>
+
+        <div class="car">
+            <img src="https://media.drive.com.au/obj/tx_q:50,rs:auto:1920:1080:1/driveau/upload/cms/uploads/3f7fd631-98c9-55eb-960a-ffa391650000">
+            <h3>BMW iX (2023)</h3>
+            <ul>
+                <li>Power: 516 HP (Electric)</li>
+                <li>0–60 mph: 4.4s</li>
+                <li>Range: 324 miles</li>
+                <li>Luxury EV SUV</li>
+            </ul>
+            <span>$87,100</span>
+        </div>
+        <div class="car">
+    <img src="https://images.unsplash.com/photo-1619767886558-efdc259cde1a">
+    <h3>BMW M8 Competition (2023)</h3>
+    <ul>
+        <li>Engine: 4.4L Twin-Turbo V8</li>
+        <li>Power: 617 HP</li>
+        <li>0–60 mph: 3.0s</li>
+        <li>Luxury Performance Coupe</li>
+    </ul>
+    <span>$134,100</span>
+</div>
+
+<div class="car">
+    <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8">
+    <h3>BMW X7 xDrive40i (2023)</h3>
+    <ul>
+        <li>Engine: 3.0L Turbo I6</li>
+        <li>Power: 375 HP</li>
+        <li>0–60 mph: 5.6s</li>
+        <li>Luxury 3-Row SUV</li>
+    </ul>
+    <span>$81,900</span>
+</div>
+
+
+    </div>
+</section>
+
+
+<!-- WHY US -->
+<section class="why-us" id="why">
+    <h2>Why Choose Velocity Motors?</h2>
+    <div class="reasons">
+        <div class="reason">✔ Certified Vehicles</div>
+        <div class="reason">✔ Financing Available</div>
+        <div class="reason">✔ Trusted by 10,000+ Customers</div>
+        <div class="reason">✔ Premium Customer Support</div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <h2>Get In Touch</h2>
+    <p>Email: sales@velocitymotors.com</p>
+    <p>Phone: 09976070678</p>
+    <a class="btn" href="#">Request a Test Drive</a>
+</section>
+
+<footer>
+    © 2026 Velocity Motors — All Rights Reserved
+</footer>
+
+</body>
+</html>

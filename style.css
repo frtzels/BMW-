@@ -1,0 +1,134 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+/* Header */
+header {
+    background: #111;
+    color: white;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header .logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+header nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+header nav a:hover {
+    color: #ff3c00;
+}
+
+/* Hero */
+.hero {
+    background: url("https://images.unsplash.com/photo-1502877338535-766e1452684a") center/cover no-repeat;
+    height: 80vh;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 60px;
+}
+
+.hero h1 {
+    font-size: 50px;
+}
+
+.hero p {
+    margin: 15px 0;
+    font-size: 18px;
+}
+
+.hero button {
+    width: 160px;
+    padding: 12px;
+    border: none;
+    background: #ff3c00;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.hero button:hover {
+    background: #e63600;
+}
+
+/* Cars */
+.cars {
+    padding: 60px;
+    background: white;
+}
+
+.cars h2 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.car-list {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.car-card {
+    background: #f4f4f4;
+    width: 280px;
+    border-radius: 8px;
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 20px;
+}
+
+.car-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.car-card h3 {
+    margin: 15px 0 5px;
+}
+
+.car-card p {
+    color: #ff3c00;
+    font-weight: bold;
+}
+
+/* About */
+.about {
+    padding: 60px;
+    text-align: center;
+}
+
+/* Contact */
+.contact {
+    padding: 60px;
+    background: #111;
+    color: white;
+    text-align: center;
+}
+
+/* Footer */
+footer {
+    background: #000;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
